@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游於時序之間 · 新一代設計展覽 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#080604;display:flex;justify-content:center;padding:2rem 1rem 3rem;min-height:100vh;font-family:'Noto Serif TC',serif}
+.phone{width:100%;max-width:390px;background:#111009;color:#f0ead8;border-radius:44px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);position:relative}
+.status-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#111009}
+.status-time{font-size:15px;font-weight:500;color:#f0ead8;letter-spacing:0.02em}
+.status-icons{display:flex;gap:6px;align-items:center}
+.status-icons svg{width:16px;height:16px;fill:none;stroke:#f0ead8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notch{width:120px;height:34px;background:#111009;border-radius:0 0 20px 20px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:10}
+.scroll-area{overflow-y:auto;height:820px;scrollbar-width:none}
+.scroll-area::-webkit-scrollbar{display:none}
+
+.s-hero{height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 1.75rem 2.5rem;position:relative;overflow:hidden;background:#0e0c0a}
+.hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:2}
+.hero-eyebrow{font-size:9px;letter-spacing:0.45em;color:#c8a96e;text-transform:uppercase;margin-bottom:1rem;opacity:0;animation:fuA 1s 0.6s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;line-height:1.05;color:#f0ead8;margin-bottom:0.5rem;opacity:0;animation:fuA 1.1s 0.9s forwards}
+.hero-title em{font-style:italic;color:#c8a96e}
+.hero-sub{font-size:11px;letter-spacing:0.1em;color:#8a8070;line-height:1.9;opacity:0;animation:fuA 1s 1.2s forwards}
+.scroll-indicator{display:flex;align-items:center;gap:10px;margin-top:1.5rem;opacity:0;animation:fuA 1s 1.8s forwards}
+.scroll-indicator span{font-size:9px;letter-spacing:0.35em;color:#5a5448;text-transform:uppercase}
+.scroll-dot{width:4px;height:4px;border-radius:50%;background:#c8a96e;animation:pulse 2s 2s infinite}
+@keyframes pulse{0%,100%{opacity:0.4;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+.section{padding:2.5rem 1.75rem}
+.sec-label{font-size:9px;letter-spacing:0.45em;color:#c8a96e;text-transform:uppercase;margin-bottom:1.75rem;display:flex;align-items:center;gap:1rem}
+.sec-label::before{content:'';display:block;width:24px;height:1px;background:#c8a96e;flex-shrink:0}
+
+.s-concept{background:#0e0c0a}
+.concept-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;line-height:1.3;margin-bottom:1.5rem;color:#f0ead8}
+.concept-title em{font-style:italic;color:#c8a96e}
+.concept-body{font-size:12px;line-height:2.1;color:#7a7268;margin-bottom:1rem}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.05);margin-top:2rem;border:1px solid rgba(255,255,255,0.05)}
+.pillar{background:#111009;padding:1.25rem 1rem}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:10px;color:#c8a96e;letter-spacing:0.2em;margin-bottom:0.5rem}
+.pillar-name{font-size:11px;letter-spacing:0.04em;color:#c8b890;margin-bottom:0.4rem}
+.pillar-desc{font-size:10px;color:#5a5448;line-height:1.7}
+
+.s-products{background:#111009}
+.prod-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:1.75rem}
+.ptab{flex:1;padding:0.75rem 0;background:none;border:none;border-bottom:2px solid transparent;color:#5a5448;font-family:'Noto Serif TC',serif;font-size:11px;letter-spacing:0.08em;cursor:pointer;transition:all 0.35s;margin-bottom:-1px}
+.ptab.on{color:#f0ead8;border-bottom-color:#c8a96e}
+.prod-visual{width:100%;aspect-ratio:1.4;position:relative;overflow:hidden;background:#0e0c0a;border:1px solid rgba(255,255,255,0.05);border-radius:4px;margin-bottom:1.5rem}
+.prod-vis-canvas{position:absolute;inset:0;width:100%;height:100%}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:#f0ead8;margin-bottom:0.25rem}
+.prod-tag{font-size:9px;letter-spacing:0.4em;color:#c8a96e;text-transform:uppercase;display:block;margin-bottom:1.25rem}
+.prod-desc{font-size:12px;line-height:2;color:#7a7268;margin-bottom:1.25rem}
+.prod-feats{list-style:none;margin-bottom:1.5rem}
+.prod-feats li{font-size:11px;color:#6a6258;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:0.75rem}
+.prod-feats li::before{content:'—';color:#c8a96e;font-size:9px;margin-top:2px;flex-shrink:0}
+.hidden{display:none}
+
+.s-rhythm{background:#0e0c0a;padding:2.5rem 1.75rem}
+.rhythm-head{text-align:center;margin-bottom:2rem}
+.rhythm-head h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:#f0ead8;margin-bottom:0.5rem}
+.rhythm-head p{font-size:11px;color:#5a5448;letter-spacing:0.08em}
+#rcanvas{width:100%;height:120px;display:block}
+.rctrl{display:flex;align-items:center;gap:1rem;margin-top:1.5rem}
+.rlabel{font-size:9px;letter-spacing:0.3em;color:#4a4440;text-transform:uppercase;white-space:nowrap}
+input[type=range].rslider{-webkit-appearance:none;flex:1;height:1px;background:rgba(255,255,255,0.12);outline:none}
+input[type=range].rslider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#c8a96e;cursor:pointer}
+.rval{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#c8a96e;min-width:2.5rem;text-align:right}
+
+.s-scenarios{background:#111009}
+.sc-list{margin-top:1.5rem;display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.05)}
+.sc-item{background:#111009;padding:1.5rem 1.25rem;display:flex;gap:1.25rem;align-items:flex-start}
+.sc-icon{width:28px;height:28px;flex-shrink:0;margin-top:2px;opacity:0.65}
+.sc-body h4{font-size:13px;letter-spacing:0.05em;color:#c8b890;margin-bottom:0.4rem}
+.sc-body p{font-size:11px;color:#5a5448;line-height:1.8}
+
+.s-footer{background:#0a0806;padding:2rem 1.75rem 3rem;display:flex;flex-direction:column;gap:0.5rem;border-top:1px solid rgba(255,255,255,0.05)}
+.ft-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:#6a6258}
+.ft-note{font-size:9px;letter-spacing:0.25em;color:#2e2c28}
+
+@keyframes fuA{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <svg viewBox="0 0 24 24"><path d="M1 6l5.5 5.5L12 6l5.5 5.5L23 6"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v3"/></svg>
+    </div>
+  </div>
+
+  <div class="scroll-area">
+
+    <section class="s-hero">
+      <canvas class="hero-canvas" id="hcanvas"></canvas>
+      <div class="hero-content">
+        <p class="hero-eyebrow">新一代設計展 · 2026</p>
+        <h1 class="hero-title">游於<em>時序</em><br>之間</h1>
+        <p class="hero-sub">時間不是倒數，<br>而是可以感受的流動</p>
+        <div class="scroll-indicator">
+          <div class="scroll-dot"></div>
+          <span>向下探索</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section s-concept">
+      <div class="sec-label">設計概念</div>
+      <h2 class="concept-title">時間的<em>感知</em>，<br>而非控制</h2>
+      <p class="concept-body">在效率為導向的當代，時間被過度量化。人們長期被追趕，逐漸失去對時間真實流動的感知能力。</p>
+      <p class="concept-body">本系列透過去功能化的形式語言，讓時間從可計算的數值，轉化為可被感受的狀態。</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-num">01</div><div class="pillar-name">去精準化</div><div class="pillar-desc">取消刻度與數字，回歸感知</div></div>
+        <div class="pillar"><div class="pillar-num">02</div><div class="pillar-name">流動視覺</div><div class="pillar-desc">光影呈現時間連續性</div></div>
+        <div class="pillar"><div class="pillar-num">03</div><div class="pillar-name">情緒導向</div><div class="pillar-desc">低刺激視覺引導放鬆</div></div>
+        <div class="pillar"><div class="pillar-num">04</div><div class="pillar-name">互動體驗</div><div class="pillar-desc">個人化的時間節奏</div></div>
+      </div>
+    </section>
+
+    <section class="section s-products">
+      <div class="sec-label">產品系列</div>
+      <div class="prod-tabs">
+        <button class="ptab on" id="t0" onclick="sw(0)">時潮 · Time Tide</button>
+        <button class="ptab" id="t1" onclick="sw(1)">浮光 · Floating Light</button>
+      </div>
+      <div id="p0">
+        <div class="prod-visual"><canvas class="prod-vis-canvas" id="tideC"></canvas></div>
+        <div class="prod-name">時潮</div>
+        <span class="prod-tag">桌面型 · Time Tide</span>
+        <p class="prod-desc">以個人使用為核心，透過柔和光源與緩慢變化，營造私密且安定的時間氛圍，適合書桌、床頭等場域。</p>
+        <ul class="prod-feats">
+          <li>柔和漸層光源，隨時日緩慢流轉</li>
+          <li>觸控感應調節時間節奏</li>
+          <li>低藍光護眼，適合夜間使用</li>
+          <li>靜音運作，不打擾思緒</li>
+        </ul>
+      </div>
+      <div id="p1" class="hidden">
+        <div class="prod-visual"><canvas class="prod-vis-canvas" id="floatC"></canvas></div>
+        <div class="prod-name">浮光</div>
+        <span class="prod-tag">掛壁型 · Floating Light</span>
+        <p class="prod-desc">以空間為單位設計，透過大尺度的光影變化影響整體環境節奏，適用於客廳或公共空間。</p>
+        <ul class="prod-feats">
+          <li>大尺度光影投射，覆蓋整體空間</li>
+          <li>環境感測自動調節光影強度</li>
+          <li>多人共享時間氛圍設定</li>
+          <li>無線連接，支援情境聯動</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="s-rhythm">
+      <div class="sec-label" style="justify-content:center">感受時間節奏</div>
+      <div class="rhythm-head">
+        <h2>你的時間節奏</h2>
+        <p>滑動找到屬於你的流動速度</p>
+      </div>
+      <canvas id="rcanvas"></canvas>
+      <div class="rctrl">
+        <span class="rlabel">急迫</span>
+        <input type="range" class="rslider" id="rslider" min="1" max="10" value="3" step="0.1">
+        <span class="rlabel">從容</span>
+        <span class="rval" id="rval">從容</span>
+      </div>
+    </section>
+
+    <section class="section s-scenarios">
+      <div class="sec-label">使用情境</div>
+      <div class="sc-list">
+        <div class="sc-item">
+          <svg class="sc-icon" viewBox="0 0 28 28" fill="none" stroke="#c8a96e" stroke-width="0.8">
+            <rect x="3" y="6" width="22" height="16" rx="2"/>
+            <line x1="3" y1="11" x2="25" y2="11" opacity="0.4"/>
+            <line x1="9" y1="16" x2="19" y2="16" opacity="0.6"/>
+            <line x1="9" y1="19" x2="15" y2="19" opacity="0.35"/>
+          </svg>
+          <div class="sc-body"><h4>工作空間</h4><p>降低時間壓迫感，讓專注從焦慮中解放，進入更深層的創作狀態。</p></div>
+        </div>
+        <div class="sc-item">
+          <svg class="sc-icon" viewBox="0 0 28 28" fill="none" stroke="#c8a96e" stroke-width="0.8">
+            <path d="M4 22 Q4 8 14 6 Q24 8 24 22"/>
+            <line x1="4" y1="22" x2="24" y2="22"/>
+            <circle cx="14" cy="17" r="3.5" opacity="0.6"/>
+          </svg>
+          <div class="sc-body"><h4>居家環境</h4><p>營造放鬆穩定的生活節奏，讓家成為真正卸下時間壓力的場所。</p></div>
+        </div>
+        <div class="sc-item">
+          <svg class="sc-icon" viewBox="0 0 28 28" fill="none" stroke="#c8a96e" stroke-width="0.8">
+            <circle cx="14" cy="14" r="10"/>
+            <circle cx="14" cy="14" r="5" opacity="0.5"/>
+            <circle cx="14" cy="14" r="1.2" fill="#c8a96e" stroke="none" opacity="0.8"/>
+          </svg>
+          <div class="sc-body"><h4>公共場域</h4><p>建立共享的時間氛圍，讓不同個體在同一空間中感受共同的從容節奏。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="s-footer">
+      <div class="ft-title">游於時序之間</div>
+      <div class="ft-note">新一代設計展覽 · 2026</div>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+const rlabels=['','焦慮','急促','輕快','平穩','','緩和','','悠然','','從容'];
+
+function sw(i){
+  document.getElementById('p0').classList.toggle('hidden',i!==0);
+  document.getElementById('p1').classList.toggle('hidden',i!==1);
+  document.getElementById('t0').classList.toggle('on',i===0);
+  document.getElementById('t1').classList.toggle('on',i===1);
+  if(i===0)initTide();else initFloat();
+}
+
+(function heroAnim(){
+  const c=document.getElementById('hcanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let t=0;
+  function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight;}
+  rs();
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    [{x:0.3,y:0.5,r:120,sp:0.0004,ph:0},{x:0.7,y:0.3,r:90,sp:0.0006,ph:2},{x:0.5,y:0.8,r:100,sp:0.0003,ph:4}].forEach(o=>{
+      const ox=(o.x+Math.sin(t*o.sp+o.ph)*0.2)*W;
+      const oy=(o.y+Math.cos(t*o.sp*0.8+o.ph)*0.15)*H;
+      const g=ctx.createRadialGradient(ox,oy,0,ox,oy,o.r);
+      g.addColorStop(0,'rgba(200,169,110,0.07)');
+      g.addColorStop(0.6,'rgba(200,169,110,0.02)');
+      g.addColorStop(1,'rgba(200,169,110,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(ox,oy,o.r,0,Math.PI*2);ctx.fill();
+    });
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+function initTide(){
+  const c=document.getElementById('tideC');
+  if(!c||c._init)return;c._init=true;
+  const ctx=c.getContext('2d');let t=0;
+  function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight;}rs();
+  function draw(){
+    const W=c.width,H=c.height,cx=W/2,cy=H/2,mx=Math.min(W,H)*0.42;
+    ctx.clearRect(0,0,W,H);
+    for(let i=5;i>=1;i--){
+      const r=mx*(i/5)*(1+Math.sin(t*0.008+i*0.4)*0.07);
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(200,169,110,${0.04+(5-i)*0.025})`;ctx.lineWidth=0.8;ctx.stroke();
+    }
+    const cr=22+Math.sin(t*0.006)*3;
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,cr);
+    g.addColorStop(0,'rgba(200,169,110,0.35)');g.addColorStop(1,'rgba(200,169,110,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.fill();
+    for(let p=0;p<10;p++){
+      const a=(p/10)*Math.PI*2+t*0.002*(p%3===0?1:-0.7);
+      const d=mx*0.55+Math.sin(t*0.005+p*0.8)*mx*0.15;
+      ctx.beginPath();ctx.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,1,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,169,110,${0.12+(p%3)*0.08})`;ctx.fill();
+    }
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function initFloat(){
+  const c=document.getElementById('floatC');
+  if(!c||c._init)return;c._init=true;
+  const ctx=c.getContext('2d');let t=0;
+  function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight;}rs();
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    for(let b=0;b<6;b++){
+      const y=H*0.15+b*H*0.13+Math.sin(t*0.004+b*0.6)*10;
+      const a=0.025+Math.sin(t*0.005+b*0.4)*0.012;
+      const g=ctx.createLinearGradient(0,y-18,0,y+18);
+      g.addColorStop(0,'rgba(200,169,110,0)');
+      g.addColorStop(0.5,`rgba(200,169,110,${a})`);
+      g.addColorStop(1,'rgba(200,169,110,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,y-18,W,36);
+    }
+    const g2=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.4);
+    g2.addColorStop(0,`rgba(200,169,110,${0.05+Math.sin(t*0.006)*0.02})`);
+    g2.addColorStop(1,'rgba(200,169,110,0)');
+    ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+(function rhythmAnim(){
+  const c=document.getElementById('rcanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const sl=document.getElementById('rslider');
+  const vl=document.getElementById('rval');
+  let t=0,tempo=3;
+  function rs(){c.width=c.offsetWidth;c.height=120;}rs();
+  sl.addEventListener('input',()=>{
+    tempo=parseFloat(sl.value);
+    vl.textContent=rlabels[Math.round(tempo)]||'從容';
+  });
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    const spd=(11-tempo)*0.003+0.001,cx=(11-tempo)*0.4,amp=18+(11-tempo)*2.5;
+    ctx.beginPath();
+    for(let x=0;x<=W;x++){
+      const pr=x/W;
+      let y=H/2+Math.sin(pr*Math.PI*6*(1+cx*0.1)+t*spd*4)*amp*0.5
+               +Math.sin(pr*Math.PI*2+t*spd*1.7)*amp*0.7
+               +Math.sin(pr*Math.PI*10*cx*0.05+t*spd*7)*amp*0.2;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(200,169,110,0.65)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();
+    for(let x=0;x<=W;x++){
+      const pr=x/W;
+      let y=H/2+Math.sin(pr*Math.PI*4+t*spd*3+1.2)*amp*0.3
+               +Math.sin(pr*Math.PI*8*cx*0.04+t*spd*2.5)*amp*0.2;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(200,169,110,0.18)';ctx.lineWidth=0.8;ctx.stroke();
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+window.addEventListener('load',()=>{ initTide(); });
+</script>
+</body>
+</html>
